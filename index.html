@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0e">
+  <meta name="description" content="Explore Nocturne Smell's curated fragrance decants in 5 ml and 10 ml sizes.">
+  <title>NOCTURNE SMELL — Curated Fragrances</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b0e;
+      --panel: #131318;
+      --card: #16161c;
+      --text: #f3efe8;
+      --muted: #9f9b93;
+      --gold: #c9a86a;
+      --gold-soft: rgba(201, 168, 106, .16);
+      --sale: #ff9c87;
+      --border: rgba(255, 255, 255, .09);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; touch-action: manipulation; }
+    button { color: inherit; }
+    a { color: inherit; }
+    .ambient {
+      position: fixed; z-index: -1; top: -260px; left: 50%; width: min(100vw, 900px); height: 600px;
+      transform: translateX(-50%); pointer-events: none;
+      background: radial-gradient(ellipse, rgba(201,168,106,.13), transparent 70%);
+    }
+    header {
+      position: sticky; z-index: 10; top: 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11,11,14,.9);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      max-width: 1220px; min-height: 68px; margin: auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand {
+      color: var(--text); font: 500 1.45rem var(--serif); letter-spacing: .15em;
+      text-decoration: none; white-space: nowrap;
+    }
+    .brand span { color: var(--gold); }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav > a {
+      color: var(--muted); font-size: .78rem; letter-spacing: .1em;
+      text-decoration: none; text-transform: uppercase;
+    }
+    nav > a:hover { color: var(--gold); }
+    .bag-button, .button, .filter, .size-button, .action {
+      border: 1px solid var(--border); cursor: pointer; transition: .2s ease;
+    }
+    .bag-button {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 7px 13px;
+      border-color: rgba(201,168,106,.4); border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold); font-size: .78rem;
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+    .count {
+      display: grid; place-items: center; min-width: 21px; height: 21px; padding: 0 5px;
+      border-radius: 999px; background: var(--gold); color: var(--bg);
+      font-size: .72rem; font-weight: 600;
+    }
+    .hero, .section { max-width: 1220px; margin: auto; padding-inline: 20px; }
+    .hero { padding-top: 76px; padding-bottom: 52px; text-align: center; }
+    .eyebrow {
+      display: inline-block; margin-bottom: 15px; padding: 6px 14px;
+      border: 1px solid rgba(201,168,106,.4); border-radius: 999px;
+      background: rgba(201,168,106,.06); color: var(--gold);
+      font-size: .72rem; letter-spacing: .17em; text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 820px; margin: 0 auto 16px; font: 400 clamp(2.5rem, 7vw, 5rem)/1.04 var(--serif);
+    }
+    h1 em { color: var(--gold); }
+    .hero p { max-width: 610px; margin: 0 auto 26px; color: var(--muted); font-weight: 300; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: 11px 24px;
+      border-radius: 999px; font-size: .8rem; font-weight: 600; letter-spacing: .08em;
+      text-decoration: none; text-transform: uppercase;
+    }
+    .primary { border-color: var(--gold); background: var(--gold); color: var(--bg); }
+    .primary:hover { opacity: .9; transform: translateY(-1px); }
+    .ghost { background: transparent; color: var(--text); }
+    .ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .section { padding-top: 34px; padding-bottom: 60px; }
+    .section-head {
+      display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap;
+      gap: 18px; margin-bottom: 25px;
+    }
+    h2 { margin-bottom: 0; font: 400 clamp(2rem, 4vw, 2.9rem)/1.1 var(--serif); }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter {
+      min-height: 38px; padding: 7px 14px; border-radius: 999px;
+      background: var(--panel); color: var(--muted); font-size: .8rem;
+    }
+    .filter:hover, .filter.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .card {
+      display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid var(--border); border-radius: 18px; background: var(--card);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(201,168,106,.4); box-shadow: 0 20px 40px #0008; }
+    .visual {
+      position: relative; display: grid; place-items: center; height: 300px; overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(201,168,106,.16), #1c1c2480 48%, var(--card) 82%);
+    }
+    .visual::after { position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, var(--card)); content: ""; }
+    .visual img {
+      z-index: 1; width: auto; max-width: 83%; height: 240px; object-fit: contain;
+      filter: drop-shadow(0 20px 26px #000b); transition: transform .4s ease;
+    }
+    .card:hover .visual img { transform: scale(1.05) translateY(-3px); }
+    .badge, .season {
+      position: absolute; z-index: 2; top: 13px; padding: 5px 9px; border: 1px solid rgba(201,168,106,.38);
+      border-radius: 999px; background: #0b0b0ecc; color: var(--gold);
+      font-size: .64rem; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .badge { left: 13px; }
+    .season { right: 13px; border-color: var(--border); color: var(--muted); }
+    .season.sale { border-color: #e06c5370; background: #e06c5328; color: var(--sale); }
+    .card-body { display: flex; flex: 1; flex-direction: column; padding: 14px 18px 19px; }
+    .house { margin-bottom: 3px; color: var(--gold); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
+    .product-name { margin-bottom: 3px; font: 500 1.7rem/1.15 var(--serif); }
+    .accords { margin-bottom: 12px; color: var(--muted); font-size: .8rem; }
+    .notes {
+      margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px;
+      background: #ffffff08; color: #cfcbc2; font-size: .8rem;
+    }
+    .notes strong { color: var(--text); font-weight: 500; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .size-button {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 39px; padding: 7px 13px;
+      border-radius: 9px; background: transparent; color: var(--muted); font-size: .8rem;
+    }
+    .size-button.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+    .sale-tag { padding: 2px 5px; border-radius: 99px; background: #e06c53; color: #fff; font-size: .6rem; }
+    .price-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      margin-top: auto; margin-bottom: 13px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .price-label { color: var(--muted); font-size: .7rem; letter-spacing: .09em; text-transform: uppercase; }
+    .price-group { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+    .old-price { color: var(--muted); font-size: .8rem; text-decoration: line-through; }
+    .price { color: var(--gold); font: 600 1.45rem var(--serif); }
+    .price.on-sale { color: var(--sale); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .action { min-height: 43px; padding: 9px; border-radius: 9px; font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+    .details { background: transparent; }
+    .details:hover { border-color: var(--text); }
+    .add { border-color: var(--gold); background: var(--gold); color: var(--bg); }
+    .add:hover { opacity: .88; }
+    .compare-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; }
+    th, td { padding: 14px 17px; border-bottom: 1px solid var(--border); text-align: left; font-size: .83rem; }
+    th { background: #ffffff05; color: var(--gold); font-size: .69rem; letter-spacing: .12em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .meter { display: flex; gap: 4px; }
+    .dot { width: 15px; height: 5px; border-radius: 9px; background: #ffffff20; }
+    .dot.filled { background: var(--gold); }
+    footer { padding: 24px 18px; border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: .8rem; }
+    .backdrop {
+      position: fixed; z-index: 20; inset: 0; display: none; align-items: center; justify-content: center;
+      padding: 16px; background: #000d; backdrop-filter: blur(7px);
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      position: relative; display: grid; grid-template-columns: .9fr 1.1fr;
+      width: min(780px, 100%); max-height: 90dvh; overflow-y: auto;
+      border: 1px solid rgba(201,168,106,.4); border-radius: 20px; background: var(--card);
+    }
+    .modal-media {
+      display: grid; place-items: center; min-height: 260px; padding: 25px;
+      background: radial-gradient(circle, rgba(201,168,106,.16), #1c1c2480 50%, var(--card) 90%);
+    }
+    .modal-media img { max-width: 100%; max-height: 280px; object-fit: contain; }
+    .modal-content { padding: 25px; }
+    .modal-content h3 { margin: 5px 0; font: 500 2rem var(--serif); }
+    .modal-description { color: #cfcbc2; font-size: .88rem; }
+    .pyramid { display: grid; gap: 8px; margin: 15px 0; }
+    .pyramid-row { padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: #ffffff08; font-size: .82rem; }
+    .pyramid-row span { display: block; color: var(--gold); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; }
+    .close {
+      position: absolute; z-index: 2; top: 10px; right: 10px; width: 38px; height: 38px;
+      border: 1px solid var(--border); border-radius: 50%; background: #0b0b0ee8; cursor: pointer;
+    }
+    .drawer-backdrop { justify-content: flex-end; padding: 0; background: #000b; }
+    .drawer {
+      display: flex; flex-direction: column; width: min(410px, 100%); height: 100dvh;
+      padding: 20px 18px calc(18px + env(safe-area-inset-bottom)); background: var(--panel);
+    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 13px; border-bottom: 1px solid var(--border); }
+    .drawer-head h2 { font-size: 1.65rem; }
+    .drawer-items { flex: 1; overflow-y: auto; padding: 15px 0; }
+    .empty { margin-top: 35px; color: var(--muted); text-align: center; }
+    .bag-item { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--card); }
+    .bag-item img { width: 50px; height: 50px; border-radius: 7px; object-fit: contain; background: #ffffff08; }
+    .bag-info { flex: 1; min-width: 0; }
+    .bag-info strong { display: block; font: 500 1.1rem var(--serif); }
+    .bag-info small { color: var(--muted); font-size: .74rem; }
+    .remove { min-height: 36px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: .75rem; }
+    .drawer-bottom { padding-top: 14px; border-top: 1px solid var(--border); }
+    .total-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
+    .total-row span:last-child { color: var(--gold); font-weight: 600; }
+    .drawer-actions { display: grid; gap: 9px; }
+    .drawer-actions .button { width: 100%; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 950px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) {
+      nav { gap: 12px; }
+      nav > a { display: none; }
+      .brand { font-size: 1.2rem; }
+      .hero { padding: 48px 18px 34px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .section { padding: 28px 18px 48px; }
+      .grid { grid-template-columns: 1fr; gap: 17px; }
+      .visual { height: 260px; }
+      .visual img { height: 210px; }
+      .section-head { align-items: flex-start; }
+      .modal { grid-template-columns: 1fr; }
+      .modal-media { min-height: 190px; padding: 15px; }
+      .modal-media img { max-height: 175px; }
+      .modal-content { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">NOCTURNE <span>SMELL</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#collection">Collection</a>
+        <a href="#compare">Scent profile</a>
+        <button class="bag-button" id="openBag" type="button">Selection <span class="count" id="bagCount" aria-live="polite">0</span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Nocturne Smell · 5 ml &amp; 10 ml</span>
+      <h1>Iconic Scents, <em>Unforgettable</em> Presence.</h1>
+      <p>Warm, seductive designer and niche-inspired fragrances curated by Nocturne Smell in 5 ml and 10 ml sizes—built for evenings, dates, and cold-weather allure.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#collection">Explore the Trio</a>
+        <a class="button ghost" href="#compare">Compare Notes</a>
+      </div>
+    </section>
+    <section class="section" id="collection">
+      <div class="section-head">
+        <div><h2>The Curated Collection</h2><p class="subtitle">Choose a size and inspect the full olfactive pyramid.</p></div>
+        <div class="filters" aria-label="Filter fragrances">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">All (3)</button>
+          <button class="filter" type="button" data-filter="spicy" aria-pressed="false">Spicy &amp; Woody</button>
+          <button class="filter" type="button" data-filter="gourmand" aria-pressed="false">Vanilla &amp; Gourmand</button>
+        </div>
+      </div>
+      <div class="grid" id="fragranceGrid"></div>
+    </section>
+    <section class="section" id="compare">
+      <div class="section-head"><div><h2>Scent Profile Comparison</h2><p class="subtitle">Swipe sideways on mobile to compare longevity, projection, and occasion.</p></div></div>
+      <div class="compare-wrap">
+        <table>
+          <thead><tr><th>Fragrance</th><th>Character</th><th>Best occasion</th><th>Longevity</th><th>Projection</th></tr></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>NOCTURNE SMELL — Authentic Fragrance Decants in 5 ml &amp; 10 ml.</footer>
+
+  <div class="backdrop" id="modalBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" id="closeModal" type="button" aria-label="Close fragrance details">×</button>
+      <div class="modal-media"><img id="modalImg" alt=""></div>
+      <div class="modal-content">
+        <div class="house" id="modalHouse"></div>
+        <h3 id="modalTitle"></h3>
+        <p class="accords" id="modalAccords"></p>
+        <p class="modal-description" id="modalDesc"></p>
+        <div class="pyramid">
+          <div class="pyramid-row"><span>Top notes</span><div id="modalTop"></div></div>
+          <div class="pyramid-row"><span>Heart notes</span><div id="modalHeart"></div></div>
+          <div class="pyramid-row"><span>Base notes</span><div id="modalBase"></div></div>
+        </div>
+        <button class="button primary" id="modalAdd" type="button" style="width:100%">Add to Selection</button>
+      </div>
+    </section>
+  </div>
+  <div class="backdrop drawer-backdrop" id="drawerBackdrop" role="presentation">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Your Selection</h2>
+        <button class="close" id="closeDrawer" type="button" aria-label="Close selection">×</button>
+      </div>
+      <div class="drawer-items" id="drawerItems"></div>
+      <div class="drawer-bottom">
+        <div class="total-row"><span style="color:var(--muted)">Total</span><span id="bagTotal">0 MNT</span></div>
+        <div class="drawer-actions">
+          <button class="button primary" id="copyOrder" type="button">Copy Order Summary</button>
+          <button class="button ghost" id="clearBag" type="button">Clear Selection</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script>
+    const FRAGRANCES = [
+      {
+        id: "jpg-le-parfum", house: "Jean Paul Gaultier", name: "Le Male Le Parfum",
+        concentration: "Eau de Parfum Intense", category: "spicy", season: "Fall / Winter",
+        accords: "Warm Spicy • Lavender • Vanilla", occasion: "Evenings, Dates, Formal Wear",
+        description: "Dressed in black and gold, a charismatic blend of sharp cardamom, soothing lavender and powdery iris over a rich woody-vanilla trail.",
+        topNotes: "Cardamom", heartNotes: "Lavender, Iris", baseNotes: "Vanilla, Woody Notes, Amber",
+        longevity: 5, projection: 4,
+        image: "https://perfumegallery.ae/cdn/shop/files/Untitled_46_9c303d04-62a4-4204-954f-c45239579ceb.png?v=1753707335&width=950",
+        fallbackImage: "https://mongoltown.com/product-images/8cc83dfc-ed0c-433e-ac4f-b1d5af2fe16e.png",
+        sizes: [{ label: "5 ml", price: 17000 }, { label: "10 ml", price: 35000 }]
+      },
+      {
+        id: "liquid-brun", house: "French Avenue", name: "Liquid Brun",
+        concentration: "Eau de Parfum", category: "gourmand", season: "10 ml On Sale", saleCard: true,
+        accords: "Bourbon Vanilla • Cinnamon • Praline", occasion: "Cold Nights, Date Night, Cozy Evenings",
+        description: "Warm cardamom, cinnamon, and bright orange blossom melting into creamy Bourbon vanilla, roasted praline, and smooth guaiac wood.",
+        topNotes: "Cinnamon, Cardamom, Orange Blossom, Bergamot", heartNotes: "Bourbon Vanilla, Elemi",
+        baseNotes: "Praline, Musk, Ambroxan, Guaiac Wood", longevity: 5, projection: 4,
+        image: "https://cdn.fragrancenet.com/images/photos/900x900/514913.png",
+        fallbackImage: "https://fraganzi.com/cdn/shop/files/liquidbrunfrenchavenue100ml.png?v=1743781704",
+        sizes: [{ label: "5 ml", price: 15000 }, { label: "10 ml", price: 29000, originalPrice: 35000 }]
+      },
+      {
+        id: "jpg-elixir", house: "Jean Paul Gaultier", name: "Le Male Elixir",
+        concentration: "Parfum", category: "gourmand", season: "Fall / Winter",
+        accords: "Sweet Honey • Tobacco • Vanilla", occasion: "Cold Nights, Nightlife, Statement",
+        description: "An addictive amber-aromatic fusion of fresh lavender and mint melting into golden honey, benzoin, vanilla, and rich tobacco.",
+        topNotes: "Lavender, Mint", heartNotes: "Vanilla, Benzoin", baseNotes: "Honey, Tonka Bean, Tobacco",
+        longevity: 5, projection: 5,
+        image: "https://medias.jeanpaulgaultier.com/cdn-cgi/image/width=390,quality=90,format=avif/medias/sys_master/images/ha4/hbc/10688840040478/Header_pdp-le-male-elixir-jean-paul-gaultier/Header-pdp-le-male-elixir-jean-paul-gaultier.png",
+        fallbackImage: "https://media.zid.store/cdn-cgi/image/w=1000,q=85,f=webp/https://media.zid.store/0cd60bb9-2c75-403f-b4b2-53e643da1ba9/0b5c74dc-0acc-4f2d-8b34-6947cd414587.png",
+        sizes: [{ label: "5 ml", price: 18000 }, { label: "10 ml", price: 36000 }]
+      }
+    ];
+    const selectedSize = { "jpg-le-parfum": 0, "liquid-brun": 1, "jpg-elixir": 0 };
+    let bag = [];
+    let currentFilter = "all";
+    let activeModalId = null;
+    const $ = id => document.getElementById(id);
+    const formatMNT = amount => `${amount.toLocaleString()} MNT`;
+
+    function safeImage(img, item) {
+      img.dataset.fallback = item.fallbackImage;
+      img.addEventListener("error", () => {
+        if (img.src !== img.dataset.fallback) img.src = img.dataset.fallback;
+        else img.removeAttribute("src");
+      }, { once: true });
+    }
+
+    function renderCards() {
+      const products = FRAGRANCES.filter(item => currentFilter === "all" || item.category === currentFilter);
+      $("fragranceGrid").innerHTML = products.map(item => {
+        const index = selectedSize[item.id] ?? 0;
+        const size = item.sizes[index];
+        const sale = Boolean(size.originalPrice);
+        return `<article class="card">
+          <div class="visual">
+            <span class="badge">${item.concentration}</span>
+            <span class="season ${item.saleCard ? "sale" : ""}">${item.season}</span>
+            <img src="${item.image}" alt="${item.house} ${item.name}" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="house">${item.house}</div>
+            <h3 class="product-name">${item.name}</h3>
+            <div class="accords">${item.accords}</div>
+            <div class="notes"><strong>Key notes:</strong> ${item.topNotes.split(",")[0]}, ${item.heartNotes.split(",")[0]}, ${item.baseNotes.split(",")[0]}</div>
+            <div class="sizes" aria-label="Choose size for ${item.name}">
+              ${item.sizes.map((option, i) => `<button class="size-button ${i === index ? "active" : ""}" type="button" data-size="${item.id}" data-index="${i}" aria-pressed="${i === index}">${option.label}${option.originalPrice ? '<span class="sale-tag">Sale</span>' : ""}</button>`).join("")}
+            </div>
+            <div class="price-row">
+              <span class="price-label">Price (${size.label})</span>
+              <div class="price-group">${sale ? `<span class="old-price">${formatMNT(size.originalPrice)}</span>` : ""}
+                <span class="price ${sale ? "on-sale" : ""}">${formatMNT(size.price)}</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="action details" type="button" data-details="${item.id}">View Notes</button>
+              <button class="action add" type="button" data-add="${item.id}">Select</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+      $("fragranceGrid").querySelectorAll(".visual img").forEach(img => {
+        const item = products.find(product => `${product.house} ${product.name}` === img.alt);
+        safeImage(img, item);
+      });
+    }
+
+    function renderMeter(level) {
+      return `<div class="meter" aria-label="${level} out of 5">${Array.from({ length: 5 }, (_, i) => `<span class="dot ${i < level ? "filled" : ""}"></span>`).join("")}</div>`;
+    }
+    function renderComparison() {
+      $("compareBody").innerHTML = FRAGRANCES.map(item => `<tr>
+        <td><strong>${item.house} ${item.name}</strong><br><span style="color:var(--muted);font-size:.76rem">${item.concentration}</span></td>
+        <td>${item.accords}</td><td style="color:var(--muted)">${item.occasion}</td>
+        <td>${renderMeter(item.longevity)}</td><td>${renderMeter(item.projection)}</td></tr>`).join("");
+    }
+    function addToBag(id) {
+      const item = FRAGRANCES.find(product => product.id === id);
+      if (!item) return;
+      const size = item.sizes[selectedSize[id] ?? 0];
+      bag.push({ id: item.id, title: `${item.house} ${item.name}`, size: size.label, price: size.price, originalPrice: size.originalPrice, image: item.image, fallbackImage: item.fallbackImage });
+      renderBag();
+      openLayer("drawerBackdrop");
+    }
+    function renderBag() {
+      $("bagCount").textContent = bag.length;
+      $("drawerItems").innerHTML = bag.length ? bag.map((item, index) => `<div class="bag-item">
+        <img src="${item.image}" alt="" data-fallback="${item.fallbackImage}">
+        <div class="bag-info"><strong>${item.title}</strong><small>${item.size} · ${item.originalPrice ? `<s>${formatMNT(item.originalPrice)}</s> ` : ""}<span style="color:${item.originalPrice ? "var(--sale)" : "var(--gold)"}">${formatMNT(item.price)}</span></small></div>
+        <button class="remove" type="button" data-remove="${index}" aria-label="Remove ${item.title}">Remove</button>
+      </div>`).join("") : '<p class="empty">No fragrances selected yet.</p>';
+      $("drawerItems").querySelectorAll("img").forEach(img => {
+        img.addEventListener("error", () => {
+          if (img.src !== img.dataset.fallback) img.src = img.dataset.fallback;
+          else img.removeAttribute("src");
+        }, { once: true });
+      });
+      $("bagTotal").textContent = formatMNT(bag.reduce((sum, item) => sum + item.price, 0));
+    }
+    function openLayer(id) {
+      $(id).classList.add("open");
+      document.body.style.overflow = "hidden";
+      const firstButton = $(id).querySelector("button");
+      if (firstButton) firstButton.focus();
+    }
+    function closeLayer(id) {
+      $(id).classList.remove("open");
+      if (!$("modalBackdrop").classList.contains("open") && !$("drawerBackdrop").classList.contains("open")) document.body.style.overflow = "";
+    }
+    function openModal(id) {
+      const item = FRAGRANCES.find(product => product.id === id);
+      if (!item) return;
+      activeModalId = id;
+      $("modalHouse").textContent = `${item.house} · ${item.concentration}`;
+      $("modalTitle").textContent = item.name;
+      $("modalAccords").textContent = item.accords;
+      $("modalDesc").textContent = item.description;
+      $("modalTop").textContent = item.topNotes;
+      $("modalHeart").textContent = item.heartNotes;
+      $("modalBase").textContent = item.baseNotes;
+      const image = $("modalImg");
+      image.dataset.fallback = item.fallbackImage;
+      image.src = item.image;
+      image.alt = `${item.house} ${item.name}`;
+      image.onerror = () => {
+        if (image.src !== image.dataset.fallback) image.src = image.dataset.fallback;
+        else image.removeAttribute("src");
+      };
+      openLayer("modalBackdrop");
+    }
+
+    document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll(".filter").forEach(filter => {
+        filter.classList.toggle("active", filter === button);
+        filter.setAttribute("aria-pressed", String(filter === button));
+      });
+      currentFilter = button.dataset.filter;
+      renderCards();
+    }));
+    $("fragranceGrid").addEventListener("click", event => {
+      const sizeButton = event.target.closest("[data-size]");
+      if (sizeButton) {
+        selectedSize[sizeButton.dataset.size] = Number(sizeButton.dataset.index);
+        renderCards();
+        return;
+      }
+      const details = event.target.closest("[data-details]");
+      if (details) openModal(details.dataset.details);
+      const add = event.target.closest("[data-add]");
+      if (add) addToBag(add.dataset.add);
+    });
+    $("drawerItems").addEventListener("click", event => {
+      const remove = event.target.closest("[data-remove]");
+      if (!remove) return;
+      bag.splice(Number(remove.dataset.remove), 1);
+      renderBag();
+    });
+    $("openBag").addEventListener("click", () => openLayer("drawerBackdrop"));
+    $("closeModal").addEventListener("click", () => closeLayer("modalBackdrop"));
+    $("closeDrawer").addEventListener("click", () => closeLayer("drawerBackdrop"));
+    $("modalBackdrop").addEventListener("click", event => { if (event.target === $("modalBackdrop")) closeLayer("modalBackdrop"); });
+    $("drawerBackdrop").addEventListener("click", event => { if (event.target === $("drawerBackdrop")) closeLayer("drawerBackdrop"); });
+    $("modalAdd").addEventListener("click", () => {
+      const id = activeModalId;
+      closeLayer("modalBackdrop");
+      if (id) addToBag(id);
+    });
+    $("clearBag").addEventListener("click", () => { bag = []; renderBag(); });
+    $("copyOrder").addEventListener("click", async event => {
+      if (!bag.length) return;
+      const order = `Nocturne Smell Order:\n${bag.map(item => `- ${item.title} (${item.size}): ${formatMNT(item.price)}`).join("\n")}\nTotal: ${formatMNT(bag.reduce((sum, item) => sum + item.price, 0))}`;
+      try {
+        await navigator.clipboard.writeText(order);
+        const button = event.currentTarget;
+        button.textContent = "Copied!";
+        window.setTimeout(() => { button.textContent = "Copy Order Summary"; }, 1800);
+      } catch {
+        window.prompt("Copy your order summary:", order);
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeLayer("modalBackdrop");
+        closeLayer("drawerBackdrop");
+      }
+    });
+    renderCards();
+    renderComparison();
+    renderBag();
+  </script>
+</body>
+</html>
